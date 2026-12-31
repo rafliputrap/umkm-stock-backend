@@ -1,6 +1,6 @@
 @baseUrl = http://127.0.0.1:8000
-@tokenAdmin = 5|lxLs9g1WEDr8ZqDxWf5uRfOPJCPXRez21oMyIRBu1ea473cd
-@tokenStaff = MASUKKAN_TOKEN_STAFF_JIKA_SUDAH_ADA
+@tokenAdmin = ISI_TOKEN_ADMIN
+@tokenStaff = ISI_TOKEN_STAFF
 
 ### ==================================================
 ### 1. AUTHENTICATION
@@ -203,3 +203,18 @@ Authorization: Bearer {{tokenStaff}}
     "phone": "081234567890",
     "address": "Bandung"
 }
+
+### LOGIN STAFF
+POST http://127.0.0.1:8000/api/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "staff@umkmstock.test",
+    "password": "Staff123!"
+}
+
+### CEK AKSES STAFF
+GET http://127.0.0.1:8000/api/staff/test
+Accept: application/json
+Authorization: Bearer {{tokenStaff}}
