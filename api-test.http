@@ -1,0 +1,205 @@
+@baseUrl = http://127.0.0.1:8000
+@tokenAdmin = 5|lxLs9g1WEDr8ZqDxWf5uRfOPJCPXRez21oMyIRBu1ea473cd
+@tokenStaff = MASUKKAN_TOKEN_STAFF_JIKA_SUDAH_ADA
+
+### ==================================================
+### 1. AUTHENTICATION
+### ==================================================
+
+### LOGIN ADMIN
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "admin@umkmstock.test",
+    "password": "Admin123!"
+}
+
+### CEK DATA USER
+GET {{baseUrl}}/api/user
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### LOGOUT ADMIN
+POST {{baseUrl}}/api/logout
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+
+### ==================================================
+### 2. ROLE ACCESS TEST
+### ==================================================
+
+### TEST AKSES ADMIN
+GET {{baseUrl}}/api/admin/test
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### TEST AKSES STAFF MENGGUNAKAN TOKEN ADMIN
+GET {{baseUrl}}/api/staff/test
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### TEST AKSES STAFF MENGGUNAKAN TOKEN STAFF
+GET {{baseUrl}}/api/staff/test
+Accept: application/json
+Authorization: Bearer {{tokenStaff}}
+
+
+### ==================================================
+### 3. CRUD CATEGORY
+### ==================================================
+
+### TAMBAH KATEGORI
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "name": "Makanan",
+    "description": "Kategori produk makanan"
+}
+
+### TAMPILKAN SEMUA KATEGORI
+GET {{baseUrl}}/api/categories
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### DETAIL KATEGORI ID 1
+GET {{baseUrl}}/api/categories/1
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### UPDATE KATEGORI ID 1
+PUT {{baseUrl}}/api/categories/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "name": "Makanan Ringan",
+    "description": "Berbagai produk makanan ringan"
+}
+
+### HAPUS KATEGORI ID 1
+DELETE {{baseUrl}}/api/categories/1
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### UJI DETAIL KATEGORI TIDAK DITEMUKAN
+GET {{baseUrl}}/api/categories/999
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+
+### ==================================================
+### 4. CRUD SUPPLIER
+### ==================================================
+
+### 1. TAMPILKAN SEMUA SUPPLIER
+GET {{baseUrl}}/api/suppliers
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### 2. DETAIL SUPPLIER ID 1
+GET {{baseUrl}}/api/suppliers/1
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### 3. TAMBAH SUPPLIER
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "name": "PT Sumber Makmur",
+    "phone": "081234567890",
+    "address": "Bandung, Jawa Barat"
+}
+
+### 4. TAMBAH SUPPLIER KEDUA
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "name": "CV Berkah Jaya",
+    "phone": "082233445566",
+    "address": "Cimahi, Jawa Barat"
+}
+
+### 5. UPDATE SUPPLIER ID 1
+PUT {{baseUrl}}/api/suppliers/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "name": "PT Sumber Makmur Sejahtera",
+    "phone": "081299887766",
+    "address": "Jl. Asia Afrika, Bandung"
+}
+
+### 6. HAPUS SUPPLIER ID 2
+DELETE {{baseUrl}}/api/suppliers/2
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### 7. CEK SEMUA SUPPLIER
+GET {{baseUrl}}/api/suppliers
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### 8. DETAIL SUPPLIER TIDAK DITEMUKAN
+GET {{baseUrl}}/api/suppliers/999
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### 9. UPDATE SUPPLIER TIDAK DITEMUKAN
+PUT {{baseUrl}}/api/suppliers/999
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "name": "Supplier Tidak Ada",
+    "phone": "081234567890",
+    "address": "Bandung"
+}
+
+### 10. HAPUS SUPPLIER TIDAK DITEMUKAN
+DELETE {{baseUrl}}/api/suppliers/999
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+### 11. UJI VALIDASI NAMA KOSONG
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+    "phone": "081234567890",
+    "address": "Bandung"
+}
+
+### 12. STAFF MELIHAT SUPPLIER
+GET {{baseUrl}}/api/suppliers
+Accept: application/json
+Authorization: Bearer {{tokenStaff}}
+
+### 13. STAFF MENAMBAH SUPPLIER
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{tokenStaff}}
+
+{
+    "name": "Supplier Percobaan Staff",
+    "phone": "081234567890",
+    "address": "Bandung"
+}
